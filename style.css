@@ -1,0 +1,338 @@
+/* =========================
+   Weather Dashboard — CSS heavy (animations, themes, layout)
+   HTML kept minimal so CSS dominates (~75%).
+   ========================= */
+
+:root {
+  --bg-day-1: #a1c4fd;
+  --bg-day-2: #c2e9fb;
+  --bg-night-1: #0f2027;
+  --bg-night-2: #203a43;
+
+  --card: rgba(255,255,255,0.08);
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.03);
+
+  --accent: #ffd166;
+  --white: #ffffff;
+  --muted: rgba(255,255,255,0.8);
+  --glass-border: rgba(255,255,255,0.06);
+
+  --shadow: 0 10px 30px rgba(2,6,23,0.35);
+  --radius: 16px;
+  --gap: 16px;
+
+  --transition: 300ms cubic-bezier(.2,.9,.2,1);
+  --card-padding: 18px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg, var(--bg-day-1), var(--bg-day-2));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition);
+  padding: 24px;
+  color: var(--white);
+}
+
+/* App container */
+.app {
+  width: 100%;
+  max-width: 980px;
+  position: relative;
+  backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 26px;
+  border: 1px solid var(--glass-border);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.mode-switch {
+  width: 54px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius: 999px;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 2px 6px rgba(2,6,23,0.2) inset;
+}
+
+.mode-switch input { display: none; }
+
+.switch-ball {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #f6f6f6);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+  transition: left var(--transition), transform 220ms ease;
+}
+
+/* Layout grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: var(--card-padding);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.18);
+}
+
+/* Main weather display */
+.primary {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Temperature text */
+.big-temp {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--white);
+  text-shadow: 0 6px 18px rgba(12,23,48,0.6);
+  margin-bottom: 6px;
+}
+
+.deg {
+  font-size: 28px;
+  opacity: 0.9;
+  margin-left: 6px;
+  vertical-align: super;
+}
+
+.cond {
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 12px;
+}
+
+/* Visual Elements */
+.visual {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  position: relative;
+  margin-top: 6px;
+  filter: drop-shadow(0 14px 28px rgba(12,23,48,0.45));
+}
+
+.sun {
+  background: radial-gradient(circle at 48% 40%, #fff7c6 18%, #ffd166 40%, #ffb03b 65%);
+  box-shadow: 0 0 40px rgba(255,193,7,0.25), inset 0 -10px 30px rgba(255,183,77,0.06);
+  animation: sun-rotate 8s linear infinite;
+  position: relative;
+}
+
+.sun::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, rgba(255,209,102,0.18), rgba(255,209,102,0.02));
+  filter: blur(8px);
+  opacity: 0.9;
+  transform: rotate(0deg);
+  animation: rays 6s linear infinite;
+}
+
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.65), rgba(255,255,255,0.02));
+  mix-blend-mode: overlay;
+}
+
+@keyframes sun-rotate {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.02); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes rays {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Stats */
+.stats {
+  grid-column: 2 / 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-content: start;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.stat span { font-size: 20px; }
+.stat small { color: rgba(255,255,255,0.85); }
+.stat b { font-size: 16px; margin-top: 6px; }
+
+/* Forecast */
+.forecast {
+  grid-column: 1 / 3;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 10px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.day {
+  flex: 1;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.day b {
+  display: block;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Hover Interactions */
+.stat:hover,
+.day:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.25);
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  opacity: 0.9;
+}
+
+/* Dark Mode (via .night class) */
+.app.night {
+  background: linear-gradient(135deg, var(--bg-night-1), var(--bg-night-2));
+  color: #e7eef2;
+}
+
+.app.night .primary {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 10px 34px rgba(2,10,20,0.6);
+}
+
+.app.night .card {
+  border-color: rgba(255,255,255,0.02);
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .primary {
+    min-height: 260px;
+    order: 1;
+  }
+
+  .stats {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    gap: 10px;
+    overflow: auto;
+    padding-bottom: 6px;
+  }
+
+  .forecast {
+    order: 2;
+    overflow-x: auto;
+    gap: 10px;
+  }
+
+  .stat {
+    min-width: 120px;
+    flex: 0 0 120px;
+  }
+}
+
+/* Decorative animated gradient overlay */
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: linear-gradient(120deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  animation: bgshift 14s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes bgshift {
+  0% { transform: translateX(-8%); }
+  50% { transform: translateX(8%); }
+  100% { transform: translateX(-8%); }
+}

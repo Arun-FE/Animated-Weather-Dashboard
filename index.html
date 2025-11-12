@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Dashboard — CSS First</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title">🌤️ Weather Dashboard</div>
+      <label class="mode-switch">
+        <input type="checkbox" class="mode-toggle" aria-label="toggle day night" />
+        <span class="switch-ball"></span>
+      </label>
+    </header>
+
+    <main class="main-grid">
+      <section class="card primary">
+        <div class="big-temp">28<span class="deg">°C</span></div>
+        <div class="cond">Sunny</div>
+        <div class="visual sun" aria-hidden="true"></div>
+      </section>
+
+      <section class="card stats">
+        <div class="stat"><span>💨</span><small>Wind</small><b>10 km/h</b></div>
+        <div class="stat"><span>💧</span><small>Humidity</small><b>45%</b></div>
+        <div class="stat"><span>🌅</span><small>Sunrise</small><b>6:10 AM</b></div>
+        <div class="stat"><span>🌇</span><small>Sunset</small><b>5:55 PM</b></div>
+      </section>
+
+      <section class="card forecast">
+        <div class="day">Mon <b>26°</b></div>
+        <div class="day">Tue <b>27°</b></div>
+        <div class="day">Wed <b>28°</b></div>
+        <div class="day">Thu <b>25°</b></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">Designed with ❤️ by Arun</footer>
+  </div>
+</body>
+</html>
